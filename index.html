@@ -1,153 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monne X</title>
+<meta name="theme-color" content="#ffffff">
+<title>MONNE X</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+:root{--green:#19a765;--green-dark:#128451;--pale:#eaf8f0;--bg:#eff8f3;--ink:#18372b;--muted:#84958c;--line:#e4eee8;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#effaf4;color:#18372b}
-#loading{
-position:fixed;inset:0;z-index:10;
-background:linear-gradient(145deg,#252d79,#5039b6,#a32b91);
-display:flex;align-items:center;justify-content:center;
-flex-direction:column;color:white;
-}
-.crown{
-width:110px;height:110px;border-radius:50%;
-background:linear-gradient(135deg,#ffad19,#ee3982);
-display:grid;place-items:center;font-size:55px;
-box-shadow:0 0 35px #ffffff55;margin-bottom:120px
-}
-.loadname{font-size:29px;font-weight:bold;margin-bottom:15px}
-.bar{width:75%;height:14px;background:#ffffff44;border-radius:20px;overflow:hidden}
-.fill{height:100%;width:0;background:#ffe52d;animation:load 2.5s forwards}
-@keyframes load{to{width:100%}}
-.percent{font-size:28px;margin:20px}
-#app{display:none;padding-bottom:95px}
-header{
-background:#19b963;color:white;padding:18px;
-display:flex;justify-content:space-between;align-items:center;
-font-size:21px;font-weight:bold
-}
-.profile{
-background:#19b963;color:white;padding:12px 20px;
-display:flex;justify-content:space-between;align-items:center;
-}
-.avatar{font-size:35px}
-.balance{background:white;color:#159f59;border-radius:25px;padding:10px 15px;font-weight:bold}
-.banner{
-margin:12px;border-radius:22px;padding:25px 12px;
-text-align:center;color:white;
-background:linear-gradient(120deg,#087b30,#17d66d,#f3c900);
-border:3px solid #c5ff73;
-}
-.banner h1{font-size:30px;text-shadow:2px 2px #155c24}
-.banner p{font-size:23px;font-weight:bold;margin-top:10px}
-.card{
-background:white;margin:18px 12px;padding:20px;
-border-radius:25px;box-shadow:0 5px 20px #0000000c
-}
-.card h3{margin-bottom:18px;font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px}
-.item{text-align:center;font-size:13px;font-weight:bold}
-.icon{
-width:65px;height:65px;margin:auto auto 8px;
-border-radius:22px;display:grid;place-items:center;
-font-size:30px;background:#e4f8ed;
-box-shadow:0 5px 12px #19b96333;
-}
-.daily{display:flex;justify-content:space-between;align-items:center}
-.days{display:flex;justify-content:space-between;margin-top:20px}
-.day{width:39px;height:39px;border-radius:50%;border:2px solid #b9e8d0;display:grid;place-items:center}
-.day.active{background:#17a65a;color:white}
-nav{
-position:fixed;bottom:0;left:0;width:100%;
-background:white;display:flex;justify-content:space-around;
-padding:12px 3px 18px;box-shadow:0 -5px 20px #00000012;
-}
-nav button{border:0;background:none;color:#82958b;font-size:12px;font-weight:bold}
-nav span{display:block;font-size:23px;margin-bottom:5px}
-nav button.selected{color:#13a75b}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:94px}
+button,input,select{font:inherit}button{cursor:pointer}
+#loading{position:fixed;inset:0;z-index:20;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.logo-mark{width:82px;height:82px;border-radius:50%;background:var(--pale);display:grid;place-items:center;color:var(--green);font-size:42px}
+.loader{width:145px;height:6px;background:#e7f1eb;border-radius:10px;overflow:hidden}.loader:after{content:"";display:block;height:100%;width:45%;background:var(--green);animation:move 1s infinite alternate}
+@keyframes move{to{transform:translateX(120px)}}
+#app{display:none;max-width:700px;margin:auto}
+.top-brand{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:800;color:var(--green-dark);display:flex;align-items:center;gap:8px}
+.bell{border:0;background:var(--pale);color:var(--green-dark);width:42px;height:42px;border-radius:50%;font-size:21px}
+.user-strip{background:#fff;padding:12px 20px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.user-left{display:flex;align-items:center;gap:11px;min-width:0}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:27px;border:2px solid #d7f1e2}
+.user-name{font-weight:800;font-size:15px}.balance-pill{margin-top:5px;background:var(--pale);color:var(--green-dark);padding:8px 14px;border-radius:22px;font-weight:800;display:inline-block}
+.user-actions{display:flex;gap:8px}.round-action{width:42px;height:42px;border:0;border-radius:50%;background:var(--pale);color:var(--green-dark);font-size:19px}
+main{padding:1px 0 14px}.page{display:none}.page.active{display:block}
+.banner{margin:12px 14px 18px;border-radius:24px;padding:25px 12px;text-align:center;color:var(--green-dark);background:linear-gradient(120deg,#ffffff,#e6f7ed);border:2px solid #bce9ce;box-shadow:0 5px 16px #168c5010}
+.banner h1{font-size:29px;line-height:1.25}.banner .bonus{font-size:34px;margin:6px 0;font-weight:900}.banner p{font-size:18px;font-weight:700;margin-top:9px}
+.card{background:#fff;margin:16px 14px;padding:20px;border-radius:25px;box-shadow:0 5px 20px #18372b0b;border:1px solid #f0f5f1}
+.card h2{font-size:20px;margin-bottom:18px}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px}
+.service{text-align:center;border:0;background:none;color:var(--ink);font-size:13px;font-weight:700;line-height:1.4}
+.service-icon{width:76px;height:76px;margin:0 auto 8px;border-radius:25px;background:#eaf8f0;display:grid;place-items:center;font-size:31px;box-shadow:0 5px 13px #159b5917;border:1px solid #e0f2e7}
+.service:active .service-icon{background:#d8f1e2}
+.reward-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.reward-copy{font-size:14px;line-height:1.6;color:#71847a}
+.primary{background:var(--green);color:#fff;border:0;border-radius:24px;padding:12px 17px;font-weight:800;white-space:nowrap}.primary:disabled{opacity:.65}
+.days{display:flex;justify-content:space-between;gap:5px;margin-top:20px}.day{width:40px;height:40px;flex:0 1 40px;border-radius:50%;border:2px solid #d4eddf;background:#fff;color:var(--green-dark);display:grid;place-items:center;font-weight:700}.day.done{background:var(--green);border-color:var(--green);color:white}
+.page-title{padding:22px 18px 4px;font-size:23px}.page-sub{padding:5px 18px 12px;color:var(--muted);font-size:13px}
+.task-list{display:grid;gap:11px}.task{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:15px}.task-icon{width:46px;height:46px;border-radius:15px;background:var(--pale);display:grid;place-items:center;font-size:23px}.task-info{flex:1}.task-info b{display:block;font-size:14px}.task-info small{display:block;color:var(--muted);margin-top:4px}
+.soft-btn{background:var(--pale);color:var(--green-dark);border:0;border-radius:12px;padding:10px 13px;font-weight:700}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--pale);padding:15px;border-radius:15px}.stat strong{display:block;font-size:21px;color:var(--green-dark);margin-top:6px}
+.field{width:100%;padding:13px;border:1px solid #dce9e1;border-radius:12px;background:#fff;margin:8px 0 13px;outline:none;color:var(--ink)}.field:focus{border-color:var(--green)}label{font-size:13px;font-weight:700}.full{width:100%}
+.profile-head{display:flex;align-items:center;gap:13px}.profile-avatar{width:58px;height:58px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:27px}
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;max-width:700px;margin:auto;background:#fff;display:flex;justify-content:space-around;padding:10px 3px calc(15px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #18372b10;border-top:1px solid var(--line)}
+nav button{border:0;background:none;color:#87978e;font-size:12px;font-weight:700;min-width:0}nav span{display:block;font-size:23px;margin-bottom:4px}nav button.selected{color:var(--green)}
+.muted{color:var(--muted);font-size:13px}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px}
+.toast{position:fixed;z-index:30;left:50%;bottom:100px;transform:translateX(-50%);background:#18372b;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;display:none;max-width:90%;text-align:center}
+@media(max-width:380px){.service-icon{width:65px;height:65px}.service{font-size:12px}.banner h1{font-size:25px}.banner .bonus{font-size:30px}.card{padding:16px;margin-left:10px;margin-right:10px}}
 </style>
 </head>
 <body>
-
-<div id="loading">
-<div class="crown">👑</div>
-<div class="loadname">MONNE X 💎</div>
-<div class="bar"><div class="fill"></div></div>
-<div class="percent">Loading...</div>
-<div>আপনার ব্যালেন্স লোড হচ্ছে...</div>
-</div>
-
+<div id="loading"><div class="logo-mark">💎</div><b style="font-size:24px;color:#128451">MONNE X</b><div class="loader"></div><small class="muted">লোড হচ্ছে...</small></div>
 <div id="app">
-<header>
-<span>💎 MONNE X</span>
-<span>🔔</span>
-</header>
-
-<div class="profile">
-<div>
-<div style="font-size:18px;font-weight:bold">Welcome! 👋</div>
-<div>Monne X Member</div>
+  <div class="top-brand"><div class="brand">💎 MONNE X</div><button class="bell" onclick="toast('নতুন নোটিফিকেশন নেই')">🔔</button></div>
+  <div class="user-strip">
+    <div class="user-left"><div class="avatar" id="avatar">👤</div><div><div class="user-name" id="userName">Monne X Member</div><div class="balance-pill">৳ <span id="topBalance">0.00</span> · ব্যালেন্স</div></div></div>
+    <div class="user-actions"><button class="round-action" onclick="toast('নোটিফিকেশন নেই')">🔔</button></div>
+  </div>
+  <main>
+    <section class="page active" id="homePage">
+      <div class="banner"><h1>💎 MONNE X 💎</h1><h1>বন্ধু রেফার করুন</h1><div class="bonus">৳ 5 BONUS</div><p>Earn More • Enjoy More</p></div>
+      <div class="card">
+        <h2>👑 EARNING SERVICES</h2>
+        <div class="service-grid">
+          <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">🧮</span>মাথা কুইজ</button>
+          <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">✈️</span>টেলিগ্রাম</button>
+          <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">🍀</span>লাকি স্পিন</button>
+          <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">▶️</span>ভিডিও</button>
+          <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">🌐</span>ওয়েব সার্চ</button>
+          <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">🎟️</span>স্ক্র্যাচ</button>
+          <button class="service" onclick="go('referPage','refer')"><span class="service-icon">👥</span>ইনভাইট</button>
+          <button class="service" onclick="toast('লিডারবোর্ডের জন্য সার্ভার সংযোগ প্রয়োজন')"><span class="service-icon">🏆</span>লিডারবোর্ড</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🎁 ৭ দিনের ডেইলি রিওয়ার্ড</h2>
+        <div class="reward-top"><div class="reward-copy"><b>আজকের বোনাস নেওয়া হয়নি</b><br>প্রতিদিন লগইন করুন</div><button class="primary" id="claimBtn" onclick="claimDaily()">✓ সংগ্রহ</button></div>
+        <div class="days"><div class="day done">✓</div><div class="day done">✓</div><div class="day">৩</div><div class="day">৪</div><div class="day">৫</div><div class="day">৬</div><div class="day">👑</div></div>
+      </div>
+    </section>
+    <section class="page" id="tasksPage"><h1 class="page-title">কাজ</h1><p class="page-sub">আপনার earning services</p><div class="card"><div class="task-list">
+      <div class="task"><div class="task-icon">🧮</div><div class="task-info"><b>মাথা কুইজ</b><small>কুইজে অংশ নিন</small></div><button class="soft-btn" onclick="toast('কুইজ ফিচার বটের সঙ্গে যুক্ত করতে হবে')">খুলুন</button></div>
+      <div class="task"><div class="task-icon">✈️</div><div class="task-info"><b>টেলিগ্রাম</b><small>চ্যানেল টাস্ক</small></div><button class="soft-btn" onclick="toast('টাস্কের লিংক যোগ করতে হবে')">খুলুন</button></div>
+      <div class="task"><div class="task-icon">🍀</div><div class="task-info"><b>লাকি স্পিন</b><small>স্পিন রিওয়ার্ড</small></div><button class="soft-btn" onclick="toast('স্পিন ফিচার বটের সঙ্গে যুক্ত করতে হবে')">খুলুন</button></div>
+      <div class="task"><div class="task-icon">▶️</div><div class="task-info"><b>ভিডিও</b><small>ভিডিও টাস্ক</small></div><button class="soft-btn" onclick="toast('ভিডিও টাস্কের লিংক যোগ করতে হবে')">খুলুন</button></div>
+      <div class="task"><div class="task-icon">🌐</div><div class="task-info"><b>ওয়েব সার্চ</b><small>সার্চ টাস্ক</small></div><button class="soft-btn" onclick="toast('সার্চ টাস্কের নিয়ম যোগ করতে হবে')">খুলুন</button></div>
+      <div class="task"><div class="task-icon">🎟️</div><div class="task-info"><b>স্ক্র্যাচ</b><small>স্ক্র্যাচ রিওয়ার্ড</small></div><button class="soft-btn" onclick="toast('স্ক্র্যাচ ফিচার যুক্ত করতে হবে')">খুলুন</button></div>
+    </div></div></section>
+    <section class="page" id="referPage"><h1 class="page-title">রেফার</h1><p class="page-sub">বন্ধুদের আমন্ত্রণ জানান</p><div class="card" style="text-align:center"><div style="font-size:42px">👥</div><h2 style="margin:10px 0">বন্ধু রেফার করুন</h2><p class="muted">আপনার রেফারেল লিংক শেয়ার করুন এবং বোনাস পান।</p><input class="field" id="refLink" readonly value="বটের রেফারেল লিংক যুক্ত করতে হবে"><button class="primary full" onclick="copyRef()">লিংক কপি করুন</button><p class="muted" style="margin-top:12px">প্রকৃত রেফারেল লিংক BotFather নয়, আপনার বটের referral system থেকে তৈরি করতে হবে।</p></div></section>
+    <section class="page" id="walletPage"><h1 class="page-title">ওয়ালেট</h1><p class="page-sub">ব্যালেন্স ও উত্তোলন</p><div class="card"><div class="muted">বর্তমান ব্যালেন্স</div><div style="font-size:32px;font-weight:800;color:var(--green);margin:8px 0">৳ <span id="walletBalance">0.00</span></div><p class="muted">প্রকৃত ব্যালেন্স দেখাতে বটের API সংযোগ প্রয়োজন।</p></div><div class="card"><h2>Withdraw Request</h2><label>পেমেন্ট মাধ্যম</label><select class="field" id="method"><option>Bkash</option><option>Nagad</option><option>Rocket</option></select><label>নম্বর</label><input class="field" id="number" placeholder="01XXXXXXXXX" inputmode="numeric"><label>পরিমাণ</label><input class="field" id="amount" type="number" min="1" placeholder="টাকার পরিমাণ"><button class="primary full" onclick="withdraw()">রিকোয়েস্ট পাঠান</button><p class="muted" style="margin-top:10px">এটি আপাতত ডেমো ফর্ম; এখনো টাকা তোলা বা রিকোয়েস্ট জমা হয় না।</p></div></section>
+    <section class="page" id="profilePage"><h1 class="page-title">প্রোফাইল</h1><p class="page-sub">আপনার অ্যাকাউন্ট</p><div class="card"><div class="profile-head"><div class="profile-avatar">👤</div><div><b id="profileName">Monne X Member</b><p class="muted" id="profileId">Telegram ID: পাওয়া যায়নি</p></div></div></div><div class="card"><h2>অ্যাকাউন্ট তথ্য</h2><p style="padding:10px 0">নাম <b id="detailName" style="float:right">Guest</b></p><p style="padding:10px 0">ভাষা <b style="float:right">বাংলা</b></p></div></section>
+  </main>
+  <nav>
+    <button class="selected" data-page="homePage" onclick="go('homePage')"><span>🏠</span>হোম</button>
+    <button data-page="tasksPage" onclick="go('tasksPage')"><span>☷</span>কাজ</button>
+    <button data-page="referPage" onclick="go('referPage')"><span>👥</span>রেফার</button>
+    <button data-page="walletPage" onclick="go('walletPage')"><span>💳</span>ওয়ালেট</button>
+    <button data-page="profilePage" onclick="go('profilePage')"><span>👤</span>প্রোফাইল</button>
+  </nav>
 </div>
-<div class="balance">৳ 0.00</div>
-</div>
-
-<div class="banner">
-<h1>💎 MONNE X 💎</h1>
-<p>বন্ধু রেফার করুন</p>
-<h1>৳ 5 BONUS</h1>
-<p>Earn More • Enjoy More</p>
-</div>
-
-<div class="card">
-<h3>👑 EARNING SERVICES</h3>
-<div class="grid">
-<div class="item"><div class="icon">🧮</div>মাথা কুইজ</div>
-<div class="item"><div class="icon">✈️</div>টেলিগ্রাম</div>
-<div class="item"><div class="icon">🍀</div>লাকি স্পিন</div>
-<div class="item"><div class="icon">▶️</div>ভিডিও</div>
-<div class="item"><div class="icon">🌐</div>ওয়েব সার্চ</div>
-<div class="item"><div class="icon">🎟️</div>স্ক্র্যাচ</div>
-<div class="item"><div class="icon">👥</div>ইনভাইট</div>
-<div class="item"><div class="icon">🏆</div>লিডারবোর্ড</div>
-</div>
-</div>
-
-<div class="card">
-<h3>🎁 ৭ দিনের ডেইলি রিওয়ার্ড</h3>
-<div class="daily">
-<div>আজকের বোনাস<br>প্রতিদিন লগইন করুন</div>
-<button style="background:#f6b500;color:white;border:0;padding:13px;border-radius:25px">✓ সংগ্রহ</button>
-</div>
-<div class="days">
-<div class="day active">✓</div>
-<div class="day">২</div>
-<div class="day">৩</div>
-<div class="day">৪</div>
-<div class="day">৫</div>
-<div class="day">৬</div>
-<div class="day">👑</div>
-</div>
-</div>
-</div>
-
-<nav>
-<button class="selected"><span>🏠</span>হোম</button>
-<button><span>☷</span>কাজ</button>
-<button><span>👥</span>রেফার</button>
-<button><span>💳</span>ওয়ালেট</button>
-<button><span>👤</span>প্রোফাইল</button>
-</nav>
-
+<div class="toast" id="toast"></div>
 <script>
-setTimeout(function(){
-document.getElementById("loading").style.display="none";
-document.getElementById("app").style.display="block";
-},2700);
+const tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>e.style.display='none',2600)}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('selected',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function claimDaily(){const k='monnex_claim_'+new Date().toISOString().slice(0,10);if(localStorage.getItem(k)){toast('আজকের বোনাস ইতিমধ্যে সংগ্রহ করা হয়েছে');return}localStorage.setItem(k,'1');document.getElementById('claimBtn').textContent='✓ সম্পন্ন';document.getElementById('claimBtn').disabled=true;toast('ডেমো: ক্লেইম বাটন কাজ করেছে; প্রকৃত রিওয়ার্ডের জন্য বট API লাগবে')}
+function copyRef(){toast('প্রকৃত রেফারেল লিংক এখনো যুক্ত করা হয়নি')}
+function withdraw(){const n=document.getElementById('number').value.trim(),a=Number(document.getElementById('amount').value);if(!/^01[0-9]{9}$/.test(n)){toast('সঠিক ১১ সংখ্যার নম্বর দিন');return}if(!Number.isFinite(a)||a<=0){toast('সঠিক টাকার পরিমাণ দিন');return}toast('ফর্ম ঠিক আছে; প্রকৃত রিকোয়েস্টের জন্য বট API লাগবে')}
+function init(){if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Monne X Member';document.getElementById('userName').textContent=name;document.getElementById('profileName').textContent=name;document.getElementById('detailName').textContent=name;document.getElementById('profileId').textContent='Telegram ID: '+u.id;document.getElementById('avatar').textContent=(u.first_name||'M').charAt(0)}}setTimeout(()=>{document.getElementById('loading').style.display='none';document.getElementById('app').style.display='block'},550)}
+window.addEventListener('load',init);
 </script>
 </body>
 </html>
