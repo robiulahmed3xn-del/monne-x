@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monne X</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#effaf4;color:#18372b}
+#loading{
+position:fixed;inset:0;z-index:10;
+background:linear-gradient(145deg,#252d79,#5039b6,#a32b91);
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;color:white;
+}
+.crown{
+width:110px;height:110px;border-radius:50%;
+background:linear-gradient(135deg,#ffad19,#ee3982);
+display:grid;place-items:center;font-size:55px;
+box-shadow:0 0 35px #ffffff55;margin-bottom:120px
+}
+.loadname{font-size:29px;font-weight:bold;margin-bottom:15px}
+.bar{width:75%;height:14px;background:#ffffff44;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:#ffe52d;animation:load 2.5s forwards}
+@keyframes load{to{width:100%}}
+.percent{font-size:28px;margin:20px}
+#app{display:none;padding-bottom:95px}
+header{
+background:#19b963;color:white;padding:18px;
+display:flex;justify-content:space-between;align-items:center;
+font-size:21px;font-weight:bold
+}
+.profile{
+background:#19b963;color:white;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;
+}
+.avatar{font-size:35px}
+.balance{background:white;color:#159f59;border-radius:25px;padding:10px 15px;font-weight:bold}
+.banner{
+margin:12px;border-radius:22px;padding:25px 12px;
+text-align:center;color:white;
+background:linear-gradient(120deg,#087b30,#17d66d,#f3c900);
+border:3px solid #c5ff73;
+}
+.banner h1{font-size:30px;text-shadow:2px 2px #155c24}
+.banner p{font-size:23px;font-weight:bold;margin-top:10px}
+.card{
+background:white;margin:18px 12px;padding:20px;
+border-radius:25px;box-shadow:0 5px 20px #0000000c
+}
+.card h3{margin-bottom:18px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px}
+.item{text-align:center;font-size:13px;font-weight:bold}
+.icon{
+width:65px;height:65px;margin:auto auto 8px;
+border-radius:22px;display:grid;place-items:center;
+font-size:30px;background:#e4f8ed;
+box-shadow:0 5px 12px #19b96333;
+}
+.daily{display:flex;justify-content:space-between;align-items:center}
+.days{display:flex;justify-content:space-between;margin-top:20px}
+.day{width:39px;height:39px;border-radius:50%;border:2px solid #b9e8d0;display:grid;place-items:center}
+.day.active{background:#17a65a;color:white}
+nav{
+position:fixed;bottom:0;left:0;width:100%;
+background:white;display:flex;justify-content:space-around;
+padding:12px 3px 18px;box-shadow:0 -5px 20px #00000012;
+}
+nav button{border:0;background:none;color:#82958b;font-size:12px;font-weight:bold}
+nav span{display:block;font-size:23px;margin-bottom:5px}
+nav button.selected{color:#13a75b}
+</style>
+</head>
+<body>
+
+<div id="loading">
+<div class="crown">👑</div>
+<div class="loadname">MONNE X 💎</div>
+<div class="bar"><div class="fill"></div></div>
+<div class="percent">Loading...</div>
+<div>আপনার ব্যালেন্স লোড হচ্ছে...</div>
+</div>
+
+<div id="app">
+<header>
+<span>💎 MONNE X</span>
+<span>🔔</span>
+</header>
+
+<div class="profile">
+<div>
+<div style="font-size:18px;font-weight:bold">Welcome! 👋</div>
+<div>Monne X Member</div>
+</div>
+<div class="balance">৳ 0.00</div>
+</div>
+
+<div class="banner">
+<h1>💎 MONNE X 💎</h1>
+<p>বন্ধু রেফার করুন</p>
+<h1>৳ 5 BONUS</h1>
+<p>Earn More • Enjoy More</p>
+</div>
+
+<div class="card">
+<h3>👑 EARNING SERVICES</h3>
+<div class="grid">
+<div class="item"><div class="icon">🧮</div>মাথা কুইজ</div>
+<div class="item"><div class="icon">✈️</div>টেলিগ্রাম</div>
+<div class="item"><div class="icon">🍀</div>লাকি স্পিন</div>
+<div class="item"><div class="icon">▶️</div>ভিডিও</div>
+<div class="item"><div class="icon">🌐</div>ওয়েব সার্চ</div>
+<div class="item"><div class="icon">🎟️</div>স্ক্র্যাচ</div>
+<div class="item"><div class="icon">👥</div>ইনভাইট</div>
+<div class="item"><div class="icon">🏆</div>লিডারবোর্ড</div>
+</div>
+</div>
+
+<div class="card">
+<h3>🎁 ৭ দিনের ডেইলি রিওয়ার্ড</h3>
+<div class="daily">
+<div>আজকের বোনাস<br>প্রতিদিন লগইন করুন</div>
+<button style="background:#f6b500;color:white;border:0;padding:13px;border-radius:25px">✓ সংগ্রহ</button>
+</div>
+<div class="days">
+<div class="day active">✓</div>
+<div class="day">২</div>
+<div class="day">৩</div>
+<div class="day">৪</div>
+<div class="day">৫</div>
+<div class="day">৬</div>
+<div class="day">👑</div>
+</div>
+</div>
+</div>
+
+<nav>
+<button class="selected"><span>🏠</span>হোম</button>
+<button><span>☷</span>কাজ</button>
+<button><span>👥</span>রেফার</button>
+<button><span>💳</span>ওয়ালেট</button>
+<button><span>👤</span>প্রোফাইল</button>
+</nav>
+
+<script>
+setTimeout(function(){
+document.getElementById("loading").style.display="none";
+document.getElementById("app").style.display="block";
+},2700);
+</script>
+</body>
+</html>
