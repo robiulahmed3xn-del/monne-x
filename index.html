@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#19b85e">
 <title>MONNE X</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -47,21 +47,83 @@ nav button{border:0;background:none;color:#87978e;font-size:12px;font-weight:700
 .muted{color:var(--muted);font-size:13px}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px}
 .toast{position:fixed;z-index:30;left:50%;bottom:100px;transform:translateX(-50%);background:#18372b;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;display:none;max-width:90%;text-align:center}
 @media(max-width:380px){.service-icon{width:65px;height:65px}.service{font-size:12px}.banner h1{font-size:25px}.banner .bonus{font-size:30px}.card{padding:16px;margin-left:10px;margin-right:10px}}
+
+/* Cashbee-inspired visual refresh for MONNE X */
+:root{--green:#19b85e;--green-dark:#087b43;--pale:#e8f8ef;--bg:#eaf7f0;--ink:#17382a}
+body{background:var(--bg);padding-bottom:110px}
+.top-brand{background:#19b85e;color:#fff;padding:18px 22px;min-height:76px;border:0}
+.brand{color:#fff;font-size:22px}
+.top-actions{display:flex;align-items:center;gap:18px}
+.top-chevron,.top-menu{border:0;background:transparent;color:#fff;font-size:28px;line-height:1}
+.user-strip{background:#19b85e;color:#fff;padding:10px 18px 16px;border-radius:0 0 24px 24px}
+.user-name{color:#fff;font-size:16px}
+.avatar{width:58px;height:58px;background:#e9fff1;border:3px solid #fff;font-size:27px}
+.balance-pill{background:#fff;color:#078347;padding:9px 14px}
+.balance-eye{display:inline-grid;place-items:center;background:#19b85e;color:#fff;width:27px;height:27px;border-radius:50%;margin-right:5px}
+.round-action{background:#fff;color:#078347;width:43px;height:43px}
+.second-bell{color:#66776e}
+.banner{position:relative;overflow:hidden;margin:12px 14px 18px;padding:15px 12px 14px;min-height:215px;border:3px solid #b5ef4d;border-radius:25px;background:radial-gradient(circle at 18% 15%,#d8ff3c 0 7%,transparent 8%),radial-gradient(circle at 85% 80%,#ffdb24 0 6%,transparent 7%),linear-gradient(135deg,#004c24,#0bbf43 48%,#073e20);color:#fff;box-shadow:0 7px 18px #0a693b35}
+.banner:before,.banner:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#b8f62b22;top:-55px;left:-35px}
+.banner:after{left:auto;right:-35px;top:auto;bottom:-65px}
+.banner-decor{font-size:25px;position:relative;z-index:1}
+.banner-brand{font-size:27px;font-weight:1000;letter-spacing:1px;text-shadow:2px 3px 0 #06451f}
+.banner-main{font-size:25px;font-weight:900;color:#fff600;text-shadow:2px 3px 0 #073c20;margin-top:3px}
+.banner-offer{display:flex;justify-content:center;align-items:center;gap:9px;margin:2px auto 5px}
+.banner-offer strong{font-size:76px;line-height:.95;color:#ffdf00;-webkit-text-stroke:2px #fff;text-shadow:4px 5px 0 #8b2900}
+.banner-offer span{font-size:30px;line-height:1.05;font-weight:1000;color:#fff;text-shadow:2px 3px 0 #073c20}
+.banner-foot{font-size:15px;font-weight:800;color:#fff}
+.banner-coins{font-size:23px;margin-top:3px}
+.card{border-radius:27px;margin:16px 14px;padding:20px 17px;box-shadow:0 8px 20px #0d754019;border:0}
+.services-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:18px}
+.services-heading h2{font-size:18px;margin:0}
+.services-heading span{font-size:11px;color:#128451;border:1px solid #c9ead7;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.service-grid{gap:23px 8px}
+.service{font-size:14px}
+.service-icon{width:78px;height:78px;border-radius:23px;background:#fff;font-size:30px;border:2px solid #fff;box-shadow:0 7px 17px #168c5030}
+.service:nth-child(1) .service-icon{background:#fff0d7;box-shadow:0 6px 18px #f0a32d55}
+.service:nth-child(2) .service-icon{background:#e0f4ff;box-shadow:0 6px 18px #41b5e855}
+.service:nth-child(3) .service-icon{background:#ddf9e9;box-shadow:0 6px 18px #25b86b55}
+.service:nth-child(4) .service-icon{background:#ffe2e5;box-shadow:0 6px 18px #e85a6b55}
+.service:nth-child(5) .service-icon{background:#f0e5ff;box-shadow:0 6px 18px #9a65dc55}
+.service:nth-child(6) .service-icon{background:#dcfaf2;box-shadow:0 6px 18px #39b9a055}
+.service:nth-child(7) .service-icon{background:#fff0df;box-shadow:0 6px 18px #e6a24e55}
+.service:nth-child(8) .service-icon{background:#fff8df;box-shadow:0 6px 18px #d7b74e55}
+.daily-card h2{font-size:20px;margin-bottom:22px}
+.reward-copy{display:flex;align-items:center;gap:12px;font-size:14px}
+.gift{font-size:34px}
+.days{margin-top:23px}
+.day{width:43px;height:43px;flex-basis:43px}
+nav{bottom:0;border-radius:25px 25px 0 0;padding:12px 3px calc(14px + env(safe-area-inset-bottom));height:92px;align-items:center;box-shadow:0 -6px 22px #0b71451c}
+nav button{font-size:12px;min-width:18%}
+nav span{font-size:23px}
+nav button.selected{color:#159d5a}
+nav button[data-page="homePage"]{position:relative}
+nav button[data-page="homePage"] span{width:78px;height:78px;display:grid;place-items:center;border-radius:50%;background:#19bd60;color:#fff;border:7px solid #fff;box-shadow:0 4px 14px #0b8b4b55;font-size:31px;margin:-46px auto 0}
+nav button[data-page="homePage"]{padding-top:0}
+@media(max-width:380px){
+ .banner{min-height:195px;padding:12px 8px}
+ .banner-brand{font-size:24px}.banner-main{font-size:22px}
+ .banner-offer strong{font-size:65px}.banner-offer span{font-size:26px}
+ .service-icon{width:65px;height:65px}
+ .service{font-size:12px}
+ nav button[data-page="homePage"] span{width:70px;height:70px;margin-top:-42px}
+}
+
 </style>
 </head>
 <body>
 <div id="loading"><div class="logo-mark">💎</div><b style="font-size:24px;color:#128451">MONNE X</b><div class="loader"></div><small class="muted">লোড হচ্ছে...</small></div>
 <div id="app">
-  <div class="top-brand"><div class="brand">💎 MONNE X</div><button class="bell" onclick="toast('নতুন নোটিফিকেশন নেই')">🔔</button></div>
+  <div class="top-brand"><div class="brand">💎 MONNE X</div><div class="top-actions"><button class="top-chevron" onclick="toast('MONNE X')">⌄</button><button class="top-menu" onclick="toast('MONNE X মেনু')">⋮</button></div></div>
   <div class="user-strip">
-    <div class="user-left"><div class="avatar" id="avatar">👤</div><div><div class="user-name" id="userName">Monne X Member</div><div class="balance-pill">৳ <span id="topBalance">0.00</span> · ব্যালেন্স</div></div></div>
-    <div class="user-actions"><button class="round-action" onclick="toast('নোটিফিকেশন নেই')">🔔</button></div>
+    <div class="user-left"><div class="avatar" id="avatar">👤</div><div><div class="user-name" id="userName">Monne X Member</div><div class="balance-pill"><span class="balance-eye">৳</span> ব্যালেন্স দেখুন · <span id="topBalance">0.00</span></div></div></div>
+    <div class="user-actions"><button class="round-action" onclick="toast('নতুন নোটিফিকেশন নেই')">🔔</button><button class="round-action second-bell" onclick="toast('নোটিফিকেশন নেই')">♧</button></div>
   </div>
   <main>
     <section class="page active" id="homePage">
-      <div class="banner"><h1>💎 MONNE X 💎</h1><h1>বন্ধু রেফার করুন</h1><div class="bonus">৳ 5 BONUS</div><p>Earn More • Enjoy More</p></div>
+      <div class="banner"><div class="banner-decor">💎　👑　💎</div><div class="banner-brand">MONNE X</div><div class="banner-main">প্রতি রেফারে</div><div class="banner-offer"><strong>৫</strong><span>টাকা<br>বোনাস</span></div><div class="banner-foot">বন্ধু আমন্ত্রণ করুন • আয় করুন</div><div class="banner-coins">🪙　👥　🪙</div></div>
       <div class="card">
-        <h2>👑 EARNING SERVICES</h2>
+        <div class="services-heading"><h2>👑 আর্নিং সার্ভিসেস</h2><span>◉ ২৪/৭ সক্রিয়</span></div>
         <div class="service-grid">
           <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">🧮</span>মাথা কুইজ</button>
           <button class="service" onclick="go('tasksPage','tasks')"><span class="service-icon">✈️</span>টেলিগ্রাম</button>
@@ -73,9 +135,9 @@ nav button{border:0;background:none;color:#87978e;font-size:12px;font-weight:700
           <button class="service" onclick="toast('লিডারবোর্ডের জন্য সার্ভার সংযোগ প্রয়োজন')"><span class="service-icon">🏆</span>লিডারবোর্ড</button>
         </div>
       </div>
-      <div class="card">
-        <h2>🎁 ৭ দিনের ডেইলি রিওয়ার্ড</h2>
-        <div class="reward-top"><div class="reward-copy"><b>আজকের বোনাস নেওয়া হয়নি</b><br>প্রতিদিন লগইন করুন</div><button class="primary" id="claimBtn" onclick="claimDaily()">✓ সংগ্রহ</button></div>
+      <div class="card daily-card">
+        <h2>৭ দিনের ডেইলি রিওয়ার্ড</h2>
+        <div class="reward-top"><div class="reward-copy"><span class="gift">🎁</span><span><b>আজকের বোনাস নিন</b><br>রিসেট হবে প্রতিদিন</span></div><button class="primary" id="claimBtn" onclick="claimDaily()">✓ সংগ্রহ</button></div>
         <div class="days"><div class="day done">✓</div><div class="day done">✓</div><div class="day">৩</div><div class="day">৪</div><div class="day">৫</div><div class="day">৬</div><div class="day">👑</div></div>
       </div>
     </section>
